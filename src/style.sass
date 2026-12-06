@@ -23,6 +23,31 @@ body
   height: 250px
   margin-top: 15vh
 
+.cubes
+  position: relative
+  width: 150px
+  height: 150px
+  div
+    position: absolute
+    top: 0
+    left: 0
+    width: 7px
+    height: 7px
+    background-color: #fff
+    animation: wandering-cubes 2s ease-in-out infinite
+    &:last-child
+      animation-delay: -0.9s
+
+@keyframes wandering-cubes
+  25%
+    transform: translateX(150px) rotate(-90deg) scale(0.5)
+  50%
+    transform: translateX(150px) translateY(150px) rotate(-180deg)
+  75%
+    transform: translateX(0) translateY(150px) rotate(-270deg) scale(0.5)
+  100%
+    transform: rotate(-360deg)
+
 .error
   @include box
   display: flex

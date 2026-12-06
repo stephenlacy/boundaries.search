@@ -1,14 +1,19 @@
 import React, { PureComponent } from 'react'
-import fuzzysort from 'fuzzysort'
+import fuzzysort, { KeysResult } from 'fuzzysort'
 import { FaArrowCircleRight } from 'react-icons/fa'
-import { WanderingCubes } from 'better-react-spinkit'
-import staeLogo from '../stae.svg'
+import staeLogo from 'url:../stae.svg'
 
 import './style.sass'
 
+interface Boundary {
+  name: string
+  id: string
+  tag: string
+}
+
 interface State {
-  data: []
-  results: []
+  data: Boundary[]
+  results: KeysResult<Boundary>[]
   search: string
   loading: boolean
   error: boolean
@@ -33,8 +38,7 @@ export default class App extends PureComponent {
   onSearch = (e: any) => {
     const results = fuzzysort.go(e.target.value, this.state.data, {
       keys: [ 'name', 'id', 'tag' ],
-      allowTypo: false,
-      threshold: -1000
+      threshold: 0
     })
     this.setState({
       search: e.target.value,
@@ -44,7 +48,7 @@ export default class App extends PureComponent {
   getPath = (id: string): string => {
     return `https://github.com/staeco/boundaries/blob/master/files/${id}.geojson`
   }
-  renderResult = (result: Fuzzysort.KeyResult<any>) => {
+  renderResult = (result: KeysResult<Boundary>) => {
     return <div key={result.obj.id} className="result">
       <a href={this.getPath(result.obj.id)} target="_blank">
         <div className="rows">
@@ -81,7 +85,10 @@ export default class App extends PureComponent {
   }
   renderLoader = () => {
     return <div className="loader">
-      <WanderingCubes size={150} color='white' />
+      <div className="cubes">
+        <div />
+        <div />
+      </div>
       Loading boundary files...
     </div>
   }
